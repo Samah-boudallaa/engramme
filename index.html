@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Engramme | par Samah Boudallaa</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--card:#fff;--tx:#1e2a3b;--mu:#586579;--ac:#24639c;--on:#fff;--soft:#e7f0f8;--bd:#dbe2eb;--ok:#1b7444;--okb:#e4f4ea;--ko:#b03a34;--kob:#fbebea;--mid:#96590f;--midb:#fcf1dd}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#151a21;--card:#1d242d;--tx:#e3e8ef;--mu:#9ca8b8;--ac:#82b6e3;--on:#10202e;--soft:#263646;--bd:#303a47;--ok:#85d3a5;--okb:#1c3529;--ko:#eea19b;--kob:#3b2729;--mid:#e4bd7c;--midb:#3a3122}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif;display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:22px 14px;background:var(--card);border-right:1px solid var(--bd)}
+.brand,h1,h2,h3,.big,.part,summary{font-family:"Bricolage Grotesque",system-ui,sans-serif!important}
+.brand{font-size:28px;font-weight:800;margin:0 12px 6px}.brand em{font-style:normal;color:var(--ac)}
+aside h4{margin:12px 0 4px;padding:12px 12px 0;border-top:1px solid var(--bd);color:var(--mu);font-size:13px}
+aside a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;cursor:pointer;flex:none}aside a:hover{background:var(--soft)}
+aside a.on{background:var(--soft);color:var(--ac);font-weight:700}
+aside svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sign{margin-top:auto;padding:16px 12px 0;color:var(--mu);font-size:13px}.sign a{display:inline;padding:0;color:var(--ac);font-weight:700}
+main{width:100%;max-width:1000px;margin:0 auto;padding:32px 28px 60px}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:22px}h3{font-size:19px;line-height:1.35;margin:6px 0 14px}
+.lead{color:var(--mu);margin:0 0 22px}.eyebrow,.lab{font-size:13px;font-weight:700;color:var(--mu)}.lab{margin:10px 0 4px}.meta{font-size:13px;color:var(--mu);margin-bottom:6px}
+.card,details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:14px}.g .card{margin:0}
+.hero{background:var(--soft);border-radius:18px;padding:28px;margin-bottom:18px}.hero h1{font-size:32px}.hero p{color:var(--mu);margin:0 0 20px}
+.nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.node{position:relative;overflow:hidden;min-height:82px;padding:10px 12px;background:var(--card);border:1px solid var(--bd);border-radius:10px;color:var(--tx);text-align:left;cursor:pointer;font:inherit;font-size:13px}
+.node:hover{border-color:var(--ac)}.node i{position:absolute;left:0;bottom:0;width:100%;background:var(--ac);opacity:.18}.node span{position:relative;display:block}.node b{display:block;font-size:19px}
+.btn{background:var(--ac);color:var(--on);border:1px solid var(--ac);border-radius:10px;padding:10px 18px;font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ac)}.btn.ghost{background:transparent;border-color:transparent;color:var(--mu)}.btn:disabled{opacity:.4;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;align-items:center}.chips button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}.chips button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0;cursor:pointer}.opt:hover{border-color:var(--ac)}
+.opt b{min-width:26px;height:26px;border-radius:7px;background:var(--soft);color:var(--ac);display:grid;place-items:center;font-size:13px}
+.opt.on{border-color:var(--ac);background:var(--soft)}.opt.on b{background:var(--ac);color:var(--on)}.opt.good{border-color:var(--ok);background:var(--okb)}.opt.bad{border-color:var(--ko);background:var(--kob)}
+textarea,.row input,#q{width:100%;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;padding:10px 12px;margin-top:6px}.row input{width:140px;margin:0}#q{margin:0 0 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.row span{flex:1 1 240px}.row em{font-style:normal;color:var(--mu)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px}.part{font-size:20px;font-weight:800}
+.timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--soft);padding:6px 12px;border-radius:10px}.timer.warn{background:var(--kob);color:var(--ko)}
+.pbar,.meter{height:7px;background:var(--bd);border-radius:7px;overflow:hidden;margin-bottom:14px}.pbar i,.meter i{display:block;height:100%;background:var(--ac);transition:width .25s}.meter i{background:var(--ok)}.meter i.l{background:var(--ko)}.meter i.m{background:var(--mid)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.grid button{width:36px;height:36px;border-radius:9px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font-weight:700}
+.grid .an{background:var(--soft);border-color:var(--ac)}.grid .fl,.grid .mid{border-color:var(--mid);background:var(--midb)}.grid .cur{outline:2.5px solid var(--tx);outline-offset:1px}.grid .ok{background:var(--okb);border-color:var(--ok)}.grid .ko{background:var(--kob);border-color:var(--ko)}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.fb{border-left:5px solid var(--mu)}.fb.ok{border-left-color:var(--ok)}.fb.ko{border-left-color:var(--ko)}.okt{color:var(--ok)}.kot{color:var(--ko)}.big{font-size:54px;font-weight:800;line-height:1}
+details{margin:10px 0;padding:14px 18px}summary{cursor:pointer;font-weight:700;font-size:17px}.dbody{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+code{background:var(--soft);padding:1px 6px;border-radius:5px}ul,ol{padding-left:20px}small{color:var(--mu)}
+.flip{min-height:250px;display:grid;place-items:center;text-align:center;cursor:pointer;font:inherit;font-size:21px;width:100%;color:var(--tx)}.flip.back{background:var(--soft);border:2px solid var(--ac)}
+.branch{border-left:3px solid var(--bd);margin-left:14px;padding-left:18px}.kw{display:inline-block;background:var(--soft);border-radius:99px;padding:5px 12px;margin:4px;font-size:14px}
+footer{margin-top:32px;color:var(--mu);font-size:14px;text-align:center}footer a{color:var(--ac);font-weight:700}
+#theme{margin-top:14px;flex:none}#burger{display:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(max-width:780px){body{display:block}#burger{display:block;position:sticky;top:0;z-index:6;width:100%;background:var(--card);color:var(--tx);border:0;border-bottom:1px solid var(--bd);padding:13px 16px;text-align:left;font:700 17px inherit}
+aside{display:none;position:fixed;inset:52px 0 0;z-index:5;height:auto}aside.open{display:flex}.brand{display:none}main{padding:20px 14px 50px}h1,.hero h1{font-size:26px}.hero{padding:20px}.nodes{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><button id="burger" onclick="$('#side').classList.toggle('open')">☰ Engramme</button><aside id="side"></aside><main id="main"></main>
+<script>
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=(n,d=2)=>(Math.round(n*10**d)/10**d).toLocaleString("fr-FR",{maximumFractionDigits:d});
+let ST={};try{ST=JSON.parse(localStorage.getItem("bd115")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("bd115",JSON.stringify(ST))}catch(e){}};
+function rec(k,ok){const s=ST[k]=ST[k]||{ok:0,n:0};s.n++;if(ok)s.ok++;save()}
+const CH=["","Introduction","Architectures","NoSQL","Hadoop / HDFS / MapReduce / YARN","Apache Spark","Data Processing et ETL","Streaming et Kafka","Cloud et visualisation"];
+
+/* ---------- QCM : [chapitre, question, options, bonnes réponses, explication] ---------- */
+const QD=[
+[1,"Que désigne la <b>véracité</b> ?",["La vitesse de production des données","La fiabilité et l’incertitude des données","Le volume","La valeur métier"],[1],"Véracité = fiabilité et qualité (doublons, valeurs manquantes, biais). La vitesse est la vélocité."],
+[1,"Quelles données sont <b>semi-structurées</b> ?",["JSON","Table SQL de commandes","XML","Une vidéo"],[0,2],"JSON, XML, logs : champs identifiables, organisation variable. La table est structurée, la vidéo non structurée."],
+[1,"Quel type de données est le plus difficile à valoriser ?",["Structurées","Semi-structurées","Non structurées (texte libre, images, vidéos)"],[2],"Piège du TD : ce ne sont pas les semi-structurées."],
+[1,"Le <b>principe de localité</b> signifie…",["déplacer le calcul vers les données","déplacer les données vers le calcul","répliquer sur 3 nœuds","stocker près de l’utilisateur"],[0],"On envoie le code (quelques Ko) vers les données (des To) : le réseau est lent."],
+[1,"Quelle question correspond à la BI ?",["Que s’est-il passé ?","Comment stocker à grande échelle ?","Que va-t-il se passer ?"],[0],"BI = historique structuré ; Big Data = infrastructure ; Data Science = prédiction."],
+[1,"Liens Hadoop ↔ Google :",["GFS → HDFS","MapReduce → MapReduce","Bigtable → HBase","GFS → Spark"],[0,1,2],"Spark vient de l’AMPLab de Berkeley."],
+[2,"La scalabilité <b>horizontale</b> :",["ajoute des machines","a un plafond matériel","tolère les pannes grâce à la réplication","remplace le serveur par un plus gros"],[0,2],"Plafond matériel et gros serveur = scalabilité verticale."],
+[2,"Un <b>Data Lake</b> :",["applique le schéma à la lecture","stocke des données brutes de tout type","impose un schéma à l’écriture","risque de devenir un « data swamp »"],[0,1,3],"Schema-on-write = Data Warehouse."],
+[2,"Architecture <b>Kappa</b> :",["une seule couche streaming","deux codes à maintenir","retraitement en rejouant le journal (Kafka)","couches batch + vitesse + service"],[0,2],"Lambda = batch + vitesse + service, avec deux codes."],
+[2,"Pourquoi le format <b>Parquet</b> pour un Data Lake ?",["Orienté colonnes et compressé","Schéma inclus dans le fichier","Lisible dans un éditeur de texte","Ne lit que les colonnes utiles"],[0,1,3],"Parquet est binaire ; CSV est le format texte."],
+[3,"Bases NoSQL orientées <b>colonnes</b> :",["HBase","Cassandra","Redis","Neo4j"],[0,1],"Redis = clé-valeur, Neo4j = graphe, MongoDB = document."],
+[3,"Théorème CAP : en réseau, P est obligatoire. Quels systèmes sont <b>CP</b> ?",["MongoDB","HBase","Cassandra","DynamoDB"],[0,1],"Cassandra et DynamoDB sont AP (répondent toujours, cohérence éventuelle)."],
+[3,"BASE signifie :",["Basically Available, Soft state, Eventually consistent","cohérence forte et immédiate","Atomicité, Cohérence, Isolation, Durabilité"],[0],"La 3e proposition est ACID."],
+[3,"Ordre usuel d’un pipeline d’agrégation MongoDB :",["$match → $group → $sort","$group → $match → $sort","$sort → $group → $match"],[0],"$match ≈ WHERE, $group ≈ GROUP BY, $sort ≈ ORDER BY."],
+[3,"<code>explain()</code> affiche COLLSCAN. Cela signifie :",["parcours complet de la collection, sans index","utilisation d’un index","la requête a échoué"],[0],"IXSCAN = index utilisé."],
+[4,"Cœur de Hadoop :",["HDFS","YARN","Hive","MapReduce"],[0,1,3],"Hive est un outil de l’écosystème."],
+[4,"Quel outil traduit du SQL en jobs distribués ?",["HBase","Hive","Sqoop","Flume"],[1],"Sqoop = import/export SGBD, Flume = logs, HBase = NoSQL colonnes."],
+[4,"Le <b>NameNode</b> :",["stocke les blocs","garde l’arborescence et la position des blocs en RAM","voit passer les données lues par les clients","reçoit les heartbeats des DataNodes"],[1,3],"Aucune donnée ne passe par lui, seulement les métadonnées."],
+[4,"Le <b>Secondary NameNode</b> :",["prend le relais si le NameNode tombe","fusionne fsimage et edits","stocke une 3e copie des blocs"],[1],"Ce n’est pas un NameNode de secours ; en HA on utilise un NameNode standby."],
+[4,"Placement par défaut des 3 copies :",["1 sur le nœud local","2 sur un autre rack","3 sur le même rack que la 2","3 sur un 3e rack"],[0,1,2],"Seulement deux racks utilisés : compromis disponibilité / trafic inter-racks."],
+[4,"Ordre des phases MapReduce :",["Map → Reduce → Shuffle","Map → Shuffle → Reduce","Shuffle → Map → Reduce"],[1],"Le shuffle est la phase la plus coûteuse."],
+[4,"Un combiner s’utilise sans précaution pour :",["somme","maximum","moyenne","comptage"],[0,1,3],"Moyenne : faire circuler (somme, nombre) et diviser à la fin."],
+[4,"Dans YARN, qui suit les tâches d’un job et relance celles qui échouent ?",["ResourceManager","NodeManager","ApplicationMaster","NameNode"],[2],"1 ApplicationMaster par job."],
+[4,"Un DataNode est déclaré mort après…",["3 secondes","10 min 30 s","1 heure"],[1],"Heartbeat toutes les 3 s ; puis re-réplication des blocs sous-répliqués."],
+[5,"Quelles opérations Spark sont des <b>actions</b> ?",["collect","map","count","filter"],[0,2],"map et filter sont des transformations paresseuses."],
+[5,"Transformations <b>larges</b> (shuffle) :",["reduceByKey","map","join","filter"],[0,2],"map et filter sont étroites."],
+[5,"Pourquoi préférer <code>reduceByKey</code> à <code>groupByKey</code> ?",["Il agrège d’abord dans chaque partition","Il envoie moins de données au shuffle","Il est une action","Il garde tout en mémoire"],[0,1],"reduceByKey est une transformation avec combiner automatique."],
+[5,"Un RDD est résilient grâce…",["au lignage (recalcul de la partition perdue)","à la réplication 3 de HDFS","à une copie préalable en RAM"],[0],"Pas de copie à l’avance : on recalcule."],
+[5,"Avant un k-means, on utilise StandardScaler car…",["k-means repose sur des distances","les échelles différentes faussent les groupes","Spark l’exige"],[0,1],"Silhouette de −1 à 1 pour évaluer."],
+[5,"Un <b>Estimator</b> :",["a une méthode fit(df) qui donne un modèle","a transform(df) directement","ex. StringIndexer, KMeans"],[0,2],"Transformer : transform(df) (VectorAssembler, modèle entraîné)."]
+].map(([ch,q,o,a,e])=>({ch,q,o,a,e}));
+
+/* ---------- Vrai / Faux : [chapitre, énoncé, valeur, justification] ---------- */
+const VD=[
+[4,"Les données passent par le NameNode.",0,"Faux : seules les métadonnées passent par lui ; le client lit et écrit directement sur les DataNodes."],
+[4,"Un fichier de 1 Mo occupe 128 Mo sur disque.",0,"Faux : un bloc partiel n’occupe que sa taille réelle (1 Mo × 3 copies)."],
+[4,"On peut corriger une ligne d’un fichier HDFS sans le réécrire.",0,"Faux : write once, read many (append seulement)."],
+[4,"L’emplacement des copies de blocs est stocké dans fsimage.",0,"Faux : il est reconstruit au démarrage grâce aux block reports des DataNodes."],
+[4,"1 million de fichiers de 10 Ko posent plus de problèmes qu’un fichier de 10 Go.",1,"Vrai : ≈150 octets de RAM du NameNode par objet ; il faut regrouper les petits fichiers."],
+[4,"Le reducer peut toujours servir de combiner.",0,"Faux : pas pour une moyenne (moyenne des moyennes ≠ moyenne)."],
+[4,"YARN, c’est MapReduce 2.",0,"Faux : YARN gère les ressources, MapReduce tourne dessus."],
+[4,"Le NameNode garde l’espace de noms en RAM et sur disque.",1,"Vrai : en RAM pour la vitesse, sur disque (fsimage + edits) pour la persistance."],
+[4,"Avec le facteur 3, on tolère la perte de 2 nœuds simultanés sans perte de données.",1,"Vrai : il reste au moins une copie de chaque bloc."],
+[5,"Spark n’utilise jamais le disque.",0,"Faux : lecture, écriture et shuffle passent par le disque."],
+[5,"Spark remplace Hadoop.",0,"Faux : il remplace MapReduce et garde HDFS et YARN."],
+[5,"cache() charge immédiatement en mémoire.",0,"Faux : évaluation paresseuse, rempli à la première action."],
+[5,"Spark SQL est plus lent que l’API DataFrame.",0,"Faux : même plan d’exécution (Catalyst)."],
+[5,"reduce est une action et reduceByKey une transformation.",1,"Vrai : reduce renvoie une valeur au driver, reduceByKey un RDD."],
+[2,"Un Data Lake impose un schéma à l’écriture.",0,"Faux : schema-on-read ; c’est le Data Warehouse qui est schema-on-write."],
+[3,"On peut avoir C, A et P à la fois.",0,"Faux : CAP, deux propriétés sur trois ; en réseau P est obligatoire."],
+[1,"Les données semi-structurées (JSON, XML) sont les plus difficiles à traiter.",0,"Faux : ce sont les non structurées (images, vidéos, texte libre)."]
+].map(([ch,q,a,e])=>({ch,q,o:["Vrai","Faux"],a:[a?0:1],e,vf:1}));
+
+/* ---------- Questions de cours (réponse modèle) ---------- */
+const QC=[
+[1,"Définir le Big Data et expliquer les 5V avec un exemple chacun.","<b>Volume</b> (Netflix), <b>Variété</b> (structuré + notes + images en santé), <b>Vélocité</b> (≈7 500 tweets/s), <b>Véracité</b> (doublons, manquants), <b>Valeur</b> (savoir quoi réapprovisionner). Données trop volumineuses, rapides ou variées pour un SGBD sur une seule machine."],
+[1,"Différences entre Big Data, Data Science et BI.","BI : que s’est-il passé ? (structuré, historique, Data Warehouse, tableaux de bord). Big Data : comment stocker et traiter à grande échelle ? (HDFS, Spark, Kafka). Data Science : que va-t-il se passer ? (statistiques, ML)."],
+[2,"Scalabilité verticale vs horizontale ; Data Warehouse vs Data Lake ; Lambda vs Kappa.","Verticale : machine plus puissante, plafond, point unique de défaillance. Horizontale : plus de machines, quasi illimitée, réplication. DW : structuré, schema-on-write ; DL : brut, schema-on-read. Lambda : batch + vitesse + service (2 codes) ; Kappa : un seul flux, rejeu du journal."],
+[3,"Les 4 familles NoSQL, CAP, ACID/BASE.","Clé-valeur (Redis), document (MongoDB), colonnes (HBase, Cassandra), graphe (Neo4j). CAP : seulement 2 sur 3 entre cohérence, disponibilité, tolérance au partitionnement → CP (MongoDB, HBase) ou AP (Cassandra). ACID : cohérence forte ; BASE : cohérence éventuelle."],
+[4,"Rôles du NameNode, des DataNodes, du Secondary NameNode ; pourquoi des blocs de 128 Mo ?","NameNode : métadonnées en RAM (fsimage + edits). DataNodes : stockent les blocs, heartbeat toutes les 3 s + block report. Secondary : fusionne fsimage et edits (pas un secours). Gros blocs : peu d’entrées en RAM du NameNode et lecture séquentielle efficace (moins de seeks)."],
+[4,"Décrire l’écriture et la lecture d’un fichier HDFS, et la réaction à une panne.","Écriture : le client demande au NameNode, reçoit DN1, DN2, DN3 ; envoi en pipeline DN1→DN2→DN3 ; accusés remontent la chaîne ; close. Lecture : emplacements triés par proximité, lecture directe du plus proche DataNode, checksum ; si erreur → autre copie. Panne DataNode : plus de heartbeat → mort après 10 min 30 s → re-réplication."],
+[4,"Dérouler un job MapReduce.","Split (1 par bloc) → map → combiner (optionnel) → partition hash(clé) mod R → shuffle et tri → reduce (une fois par clé) → un fichier part-0000X par reducer + _SUCCESS."],
+[4,"Rôles de ResourceManager, NodeManager, ApplicationMaster, conteneur.","ResourceManager (1/cluster) : attribue les ressources. NodeManager (1/machine) : lance et surveille les conteneurs. ApplicationMaster (1/job) : négocie les conteneurs, suit et relance les tâches. Conteneur : réservation de mémoire et de cœurs."],
+[5,"RDD vs DataFrame ; Catalyst ; Parquet plutôt que CSV.","RDD : objets quelconques, lambdas, aucune optimisation. DataFrame : colonnes typées, Catalyst (predicate pushdown, column pruning, choix de jointure). Parquet : colonnes, compressé, schéma inclus, ne lit que les colonnes utiles."],
+[5,"Transformation ou action ? Étroite ou large ? Combien de jobs et d’étapes ?","Transformation : paresseuse, renvoie un RDD ; action : déclenche le calcul. Étroite : sans réseau ; large : shuffle. 1 job par action ; étapes = shuffles + 1 ; 1 tâche par partition."],
+[5,"Transformer, Estimator, Pipeline ; normaliser avant k-means ; séparer apprentissage et test.","Transformer : transform(df). Estimator : fit(df) → modèle. Pipeline : enchaîne les étapes. Normaliser car k-means utilise des distances. Séparer (randomSplit 80/20) pour mesurer la généralisation (RMSE, R² sur le test)."]
+].map(([ch,q,a])=>({ch,q,a}));
+
+/* ---------- Récap ---------- */
+const RC=[
+[1,"Chapitre 1 — Introduction",`<p>Big Data = données trop volumineuses, rapides ou variées pour les outils classiques. <b>5V</b> : Volume, Variété, Vélocité, Véracité, Valeur.</p><ul><li>Structurées (SQL, CSV) · semi-structurées (JSON, XML, logs) · non structurées (texte, images, vidéos).</li><li>Historique : GFS 2003 → MapReduce 2004 → Hadoop 2006 → YARN 2013 → Spark.</li><li>Hiérarchie mémoire : plus c’est grand, plus c’est lent → <b>localité</b> : le calcul va vers les données.</li></ul>`],
+[2,"Chapitre 2 — Architectures",`<ul><li>Maître / travailleurs : NameNode/DataNodes, ResourceManager/NodeManagers, driver/executors.</li><li><b>Vertical</b> (plafond, point unique de défaillance) vs <b>horizontal</b> (réplication).</li><li>Data Warehouse (structuré, schema-on-write, ETL) vs Data Lake (brut, schema-on-read, ELT, risque de data swamp).</li><li>CSV (texte), JSON (imbriqué), Parquet (colonnes, compressé, schéma inclus).</li><li>Lambda (batch + vitesse + service) vs Kappa (un flux, rejeu Kafka).</li></ul>`],
+[3,"Chapitre 3 — NoSQL",`<ul><li>4 familles : clé-valeur (Redis, DynamoDB), document (MongoDB), colonnes (HBase, Cassandra), graphe (Neo4j).</li><li>MongoDB : base/collection/document ; <code>$match → $group → $sort</code> ; index (IXSCAN vs COLLSCAN) ; replica set (primaire + secondaires) ; sharding.</li><li><b>CAP</b> : 2 sur 3 ; CP (MongoDB, HBase), AP (Cassandra, DynamoDB).</li><li>ACID (cohérence forte) vs BASE (cohérence éventuelle).</li></ul>`],
+[4,"Chapitre 4 — Hadoop",`<ul><li>HDFS (stocker) + MapReduce (traiter) + YARN (ressources). Blocs 128 Mo, réplication 3 (1 To utile = 3 To disque).</li><li>NameNode : RAM, fsimage + edits, ≈150 octets/objet. DataNode : heartbeat 3 s, mort après 10 min 30 s. Secondary : fusionne fsimage et edits.</li><li>Placement : copie 1 locale, copie 2 autre rack, copie 3 même rack que la 2.</li><li>MapReduce : split → map → combiner → partition → shuffle/tri → reduce. Moyenne : (somme, nombre).</li><li>YARN : ResourceManager, NodeManager, ApplicationMaster, conteneur. Hive, HBase, Sqoop, Flume, ZooKeeper.</li></ul>`],
+[5,"Chapitre 5 — Spark",`<ul><li>Remplace MapReduce (pas HDFS ni YARN) : résultats en mémoire, DAG. Driver, gestionnaire de cluster, executors.</li><li>RDD : partitions, immuable, lignage, paresseux. Étroite (map, filter) vs large (reduceByKey, join, sortBy).</li><li>1 job par action ; étapes = shuffles + 1 ; 1 tâche par partition. cache() rempli à la 1re action.</li><li>DataFrame/Spark SQL : Catalyst, broadcast join (&lt; 10 Mo), éviter les UDF Python, Parquet.</li><li>MLlib : Transformer, Estimator, Pipeline, Evaluator ; k-means (StandardScaler, silhouette) ; régression (randomSplit, RMSE, R²).</li></ul>`]
+];
+
+/* ---------- Générateurs de calculs ---------- */
+const GEN={
+"Blocs et espace disque":()=>{const s=P([350,520,700,900,1000,1300,1700,2500]),nb=Math.ceil(s/128),l=s-128*(nb-1);return{s:`<p>Un client dépose un fichier de <b>${F(s,0)} Mo</b> dans HDFS (blocs de 128 Mo, réplication 3).</p>`,p:[{l:"Nombre de blocs",a:nb},{l:"Taille du dernier bloc",a:l,u:"Mo"},{l:"Copies de blocs dans le cluster",a:nb*3},{l:"Espace disque brut",a:s*3,u:"Mo"}],sol:`<p>⌈${F(s,0)}/128⌉ = ${nb} blocs ; dernier bloc = ${s} − ${128*(nb-1)} = ${l} Mo ; copies = ${nb}×3 = ${nb*3} ; brut = ${s}×3 = ${F(s*3,0)} Mo (un bloc partiel n’occupe que sa taille réelle).</p>`}},
+"Mémoire du NameNode (blocs)":()=>{const V=P([1,2,4,10]),b=V*1e6/128;return{s:`<p>Le NameNode garde ≈ 150 octets par bloc. On stocke <b>${V} To</b> (1 To = 10⁶ Mo, 1 Ko = 10³ octets, on ignore les fichiers).</p>`,p:[{l:"Nombre de blocs avec des blocs de 128 Mo",a:b},{l:"RAM nécessaire (blocs de 128 Mo)",a:b*150/1e6,u:"Mo"},{l:"RAM nécessaire avec des blocs de 4 Ko",a:V*37.5,u:"Go"}],sol:`<p>${V}×10⁶/128 = ${F(b,0)} blocs ; ×150 o = ${F(b*150/1e6)} Mo. Avec 4 Ko : ${V}×10⁹/4 = ${F(V*2.5e8,0)} blocs ×150 o = ${F(V*37.5)} Go. Conclusion : de gros blocs limitent la RAM du NameNode.</p>`}},
+"Petits fichiers":()=>{const n=P([2,5,10,20]),bl=Math.ceil(n*1000/128);return{s:`<p>On stocke <b>${n} millions de fichiers de 1 Ko</b>. Chaque fichier et chaque bloc coûte 150 octets de RAM. Comparer avec un seul fichier de ${n} Go (blocs de 128 Mo, 1 Go = 1000 Mo).</p>`,p:[{l:"RAM pour les petits fichiers (fichier + bloc)",a:n*0.3,u:"Go"},{l:"RAM pour le fichier unique (1 fichier + ses blocs)",a:(bl+1)*0.15,u:"Ko"}],sol:`<p>${n}×10⁶ × 2 objets × 150 o = ${F(n*0.3)} Go. Fichier unique : ⌈${n*1000}/128⌉ = ${bl} blocs + 1 fichier = ${bl+1} objets × 150 o = ${F((bl+1)*0.15)} Ko. Solution : regrouper les petits fichiers (SequenceFile, archives, Parquet).</p>`}},
+"Lecture parallèle":()=>{const V=P([1,2,5]),s=P([100,200]),N=P([50,100,200]),t=V*1e6/s;return{s:`<p>Un disque lit à <b>${s} Mo/s</b>. On veut lire <b>${V} To</b> (1 To = 10⁶ Mo).</p>`,p:[{l:"Temps de lecture sur un seul disque",a:t/3600,u:"h"},{l:`Temps avec ${N} DataNodes en parallèle (réseau ignoré)`,a:t/N/60,u:"min"}],sol:`<p>${V}×10⁶/${s} = ${F(t,0)} s = ${F(t/3600)} h. En parallèle : ${F(t,0)}/${N} = ${F(t/N)} s = ${F(t/N/60)} min. Illustre le parallélisme de données et la localité.</p>`}},
+"Capacité et erasure coding":()=>{const n=R(4,12),c=P([2,4,8,12]),b=n*c;return{s:`<p>Un cluster compte <b>${n} DataNodes de ${c} To</b>. Réplication 3, ou erasure coding RS(6,3) (6 blocs de données + 3 de parité) pour les données froides.</p>`,p:[{l:"Capacité brute",a:b,u:"To"},{l:"Données utiles (réplication 3)",a:b/3,u:"To"},{l:"Données utiles (RS(6,3))",a:b*6/9,u:"To"},{l:"Surcoût de stockage RS(6,3)",a:50,u:"%"},{l:"Blocs perdables par groupe",a:3}],sol:`<p>Brut = ${n}×${c} = ${b} To ; réplication 3 : ${b}/3 = ${F(b/3)} To ; RS(6,3) : ${b}×6/9 = ${F(b*6/9)} To. Surcoût (6+3)/6 = 1,5 donc +50 % (contre +200 %) ; on perd jusqu’à 3 blocs ; inconvénient : reconstruction coûteuse en CPU et réseau.</p>`}},
+"Checkpoint du NameNode":()=>{const t=P([50,100,200,500,1000,2000]),d=1e6/t;return{s:`<p><code>dfs.namenode.checkpoint.period</code> = 3 600 s et <code>dfs.namenode.checkpoint.txns</code> = 1 000 000. Le cluster enregistre <b>${t} transactions/s</b>.</p>`,p:[{l:"Temps pour atteindre le seuil de transactions",a:d,u:"s"},{l:"Instant du checkpoint",a:Math.min(3600,d),u:"s"}],sol:`<p>1 000 000/${t} = ${F(d,0)} s. Le premier seuil atteint déclenche le checkpoint : min(3 600 ; ${F(d,0)}) = ${F(Math.min(3600,d),0)} s.</p>`}},
+"Moyenne et combiner":()=>{const a=R(10,20),b=R(21,30),c=R(31,40),ma=(a+b)/2;return{s:`<p>Température de Fes : le map A voit <b>${a}</b> et <b>${b}</b>, le map B voit <b>${c}</b>. Un étudiant utilise comme combiner un reducer qui calcule la moyenne.</p>`,p:[{l:"Résultat de l’étudiant (moyenne des moyennes)",a:(ma+c)/2},{l:"Vraie moyenne",a:(a+b+c)/3},{l:"Somme finale du couple (somme, nombre)",a:a+b+c}],sol:`<p>Étudiant : ((${a}+${b})/2 + ${c})/2 = ${F((ma+c)/2)}. Vrai : ${a+b+c}/3 = ${F((a+b+c)/3)}. Correct : map émet (ville, (t,1)), combiner somme les couples, reducer divise somme/nombre.</p>`}},
+"Distance réseau":()=>{const T=[["Node 0 et Node 1 (même rack R1)",2],["Node 0 et Node 2 (D1, racks R1 et R2)",4],["Node 1 et Node 4 (D1 et D2)",6],["Node 4 et Node 5 (D2, racks R3 et R4)",4],["Node 3 et Node 4 (même rack R3)",2],["Deux processus sur Node 1",0],["Node 2 et Node 5 (D1 et D2)",6]],q=SH(T).slice(0,4);return{s:`<p>Distance = somme des distances au plus proche ancêtre commun (parent = 1). Topologie : Racine → D1 {R1 : N0, N1 ; R2 : N2} et D2 {R3 : N3, N4 ; R4 : N5}.</p>`,p:q.map(x=>({l:x[0],a:x[1]})),sol:`<p>Même nœud : 0 ; même rack : 1+1 = 2 ; même datacenter, racks différents : 2+2 = 4 ; datacenters différents : 3+3 = 6. Plus la distance est courte, plus la bande passante est grande.</p>`}}
+};
+
+/* ===== extensions de données ===== */
+const aq=(ch,q,o,a,e)=>QD.push({ch,q,o,a,e});
+const vv=(ch,q,a,e)=>VD.push({ch,q,o:["Vrai","Faux"],a:[a?0:1],e,vf:1});
+aq(1,"Les données numériques sont produites principalement par :",["les médias sociaux, les blogs et les vidéos","les machines, les organisations et les individus","les bases de données et les transactions","le e-commerce uniquement"],[1],"Sources variées : machines (capteurs, IoT), organisations (transactions) et individus (réseaux sociaux, GPS).");
+aq(4,"Quelles sont des caractéristiques de Hadoop ?",["Logiciel libre","Tolérance aux pannes par réplication","Scalabilité verticale","Transactions ACID sur les fichiers"],[0,1],"Hadoop est libre et horizontal ; pas de transactions ACID sur les fichiers.");
+aq(4,"Lors d’une écriture, qui reçoit les données du client ?",["Le NameNode","Le premier DataNode du pipeline","Le Secondary NameNode"],[1],"Le NameNode ne donne que les emplacements ; les données vont DN1 → DN2 → DN3.");
+aq(4,"Taille de bloc HDFS par défaut dans Hadoop 2 et 3 :",["64 Mo","128 Mo","4 Ko"],[1],"64 Mo était la valeur de Hadoop 1 ; 4 Ko est la taille d’un bloc de disque classique.");
+aq(4,"Pourquoi des blocs de 128 Mo plutôt que 4 Ko ?",["Moins d’entrées en RAM du NameNode","Lecture séquentielle plus efficace (moins de seeks)","Moins de réplication","Plus de fichiers possibles"],[0,1],"Gros blocs = peu de métadonnées et lecture séquentielle rapide.");
+aq(4,"Erasure coding RS(6,3) :",["Surcoût de stockage de 50 %","Surcoût de 200 %","Tolère la perte de 3 blocs d’un groupe","Reconstruction sans coût CPU"],[0,2],"3 parités pour 6 données = +50 % (réplication 3 = +200 %) ; reconstruction coûteuse en CPU et réseau.");
+aq(4,"Une tâche map est lancée par :",["un split (≈ un bloc)","un reducer","un fichier de sortie"],[0],"1 split par bloc → 1 tâche map, de préférence sur un nœud qui possède le bloc.");
+aq(4,"Hadoop Streaming : le reducer reçoit des lignes…",["triées mais non groupées par clé","groupées en listes de valeurs","dans un ordre quelconque"],[0],"Il détecte lui-même le changement de clé ; sans sort, les totaux sont faux.");
+aq(4,"Le partitionnement envoie une clé…",["toujours au même reducer","à un reducer tiré au hasard","à tous les reducers"],[0],"hash(clé) mod R.");
+aq(4,"Ordonnanceurs YARN :",["FIFO","Capacity (par défaut)","Fair","Lambda"],[0,1,2],"Lambda est une architecture, pas un ordonnanceur.");
+aq(5,"Nombre d’étapes d’un job Spark :",["nombre de shuffles + 1","nombre de partitions","nombre de transformations"],[0],"Chaque transformation large coupe une étape.");
+aq(5,"Avantages du DataFrame sur le RDD :",["Optimisation par Catalyst","Schéma typé","Plus rapide en Python","Lambdas arbitraires optimisées"],[0,1,2],"Les lambdas d’un RDD sont opaques : aucune optimisation.");
+aq(3,"Réplication MongoDB (replica set) :",["Le primaire reçoit les écritures","Un nouveau primaire est élu en cas de panne","Le sharding copie les données à l’identique","Les clients écrivent sur les secondaires"],[0,1],"Le sharding répartit, il ne copie pas.");
+aq(3,"Réseau social, recommandations, détection de fraude : quelle famille ?",["Graphe","Clé-valeur","Colonnes"],[0],"Neo4j : nœuds et relations.");
+aq(2,"Stockage typique d’un Data Lake :",["S3","MinIO","HDFS","SGBD analytique"],[0,1,2],"SGBD analytique = Data Warehouse.");
+vv(4,"L’espace de noms de HDFS est une hiérarchie de fichiers et de répertoires.",1,"Vrai : arborescence gérée par le NameNode.");
+vv(4,"Tous les blocs d’un fichier sont stockés à la suite sur un même disque.",0,"Faux : ils sont répartis sur plusieurs DataNodes pour lire en parallèle.");
+vv(4,"Le client envoie ses données au NameNode, qui les écrit en pipeline.",0,"Faux : le client écrit directement sur les DataNodes.");
+vv(4,"Un DataNode peut servir plusieurs clients en même temps.",1,"Vrai : il traite plusieurs lectures, écritures et tâches simultanément.");
+vv(4,"Avec des blocs de 64 Mo, un fichier de 80 Mo occupe 128 Mo par copie.",0,"Faux : le dernier bloc n’occupe que 16 Mo, soit 80 Mo par copie.");
+vv(4,"Un cluster HDFS peut compter des milliers de DataNodes.",1,"Vrai : HDFS est conçu pour passer à l’échelle horizontalement.");
+vv(4,"Sans sort, un reducer Streaming qui additionne tant que la clé ne change pas donne des totaux faux.",1,"Vrai : les lignes d’une même clé ne sont plus contiguës.");
+vv(5,"groupByKey agrège localement avant le shuffle.",0,"Faux : c’est reduceByKey ; groupByKey envoie toutes les valeurs.");
+vv(3,"MongoDB est un système AP.",0,"Faux : CP ; Cassandra et DynamoDB sont AP.");
+vv(2,"Un Data Warehouse stocke des données brutes de tout type.",0,"Faux : données structurées et nettoyées ; le Data Lake est brut.");
+vv(1,"« Big » dans Big Data désigne uniquement la taille d’un fichier.",0,"Faux : vitesse, variété et délai de traitement comptent aussi.");
+vv(1,"La véracité désigne la fiabilité et la qualité des données.",1,"Vrai : doublons, valeurs manquantes, biais.");
+vv(2,"Un Data Lake s’organise souvent en zones : brute, nettoyée, métier.",1,"Vrai.");
+vv(2,"Parquet est un format texte orienté lignes.",0,"Faux : binaire, orienté colonnes, compressé.");
+vv(3,"Redis est une base orientée colonnes.",0,"Faux : clé-valeur.");
+vv(3,"L’étape $match d’un pipeline MongoDB joue le rôle de WHERE.",1,"Vrai.");
+GEN["Jobs, étapes et tâches Spark"]=()=>{const a=R(2,4),s=R(1,3),p=P([4,8,10,16]);return{s:`<p>Un RDD de <b>${p} partitions</b> subit une chaîne avec <b>${s} transformation(s) large(s)</b> (${p} partitions conservées), puis <b>${a} actions</b> sont appelées sans cache().</p>`,p:[{l:"Nombre de jobs",a:a},{l:"Étapes par job",a:s+1},{l:"Tâches par job",a:p*(s+1)},{l:"Tâches au total",a:a*p*(s+1)}],sol:`<p>1 job par action = ${a}. Étapes = ${s}+1 = ${s+1}. Tâches par job = ${p}×${s+1} = ${p*(s+1)}. Total = ${a}×${p*(s+1)} = ${a*p*(s+1)} (sans cache, la chaîne est recalculée à chaque action).</p>`}};
+const GENCH={"Blocs et espace disque":4,"Mémoire du NameNode (blocs)":4,"Petits fichiers":4,"Lecture parallèle":4,"Capacité et erasure coding":4,"Checkpoint du NameNode":4,"Moyenne et combiner":4,"Distance réseau":4,"Jobs, étapes et tâches Spark":5};
+RC.push([0,"Formules à retenir",`<ul><li>Blocs = ⌈taille / 128 Mo⌉ ; le dernier bloc n’occupe que sa taille réelle.</li><li>Espace brut = taille × réplication ; capacité utile = brut / 3.</li><li>RAM NameNode ≈ 150 octets × (fichiers + blocs).</li><li>RS(6,3) : surcoût 50 %, 3 blocs perdables par groupe.</li><li>Distances : même nœud 0, même rack 2, même datacenter 4, datacenters différents 6.</li><li>Étapes Spark = shuffles + 1 ; 1 job par action ; 1 tâche par partition.</li><li>Moyenne distribuée : (somme, nombre), jamais la moyenne des moyennes.</li></ul>`]);
+
+/* chapitres 6 à 8 et compléments */
+aq(2,"L’architecture Lambda a été proposée par :",["Nathan Marz (2011)","Jay Kreps (2014)","Eric Brewer (2000)"],[0],"Lambda : Marz 2011. Kappa : Kreps 2014. CAP : Brewer 2000.");
+aq(4,"Quels outils Apache sont retirés ?",["Sqoop (2021)","Oozie (2025)","Hive","Kafka"],[0,1],"Repères historiques du cours.");
+aq(4,"Ranger et Knox servent à :",["Ranger : autorisations et audit","Knox : passerelle d’accès","Ranger : transport d’événements","Knox : orchestration"],[0,1],"Deux outils de sécurité complémentaires.");
+aq(5,"Spark choisit seul un broadcast join quand une table est plus petite que :",["10 Mo","128 Mo","16 Mo"],[0],"10 Mo par défaut. 16 Mo est la limite d’un document MongoDB.");
+aq(6,"Dans un Data Lake, la zone Silver contient :",["les données brutes","les données nettoyées et validées","les indicateurs métier"],[1],"Bronze = brut, Silver = nettoyé, Gold = métier.");
+aq(6,"La CDC (Change Data Capture) :",["lit le journal de la base source","capte insertions, mises à jour et suppressions","relit toute la table à chaque fois"],[0,1],"Exemple : Debezium + Kafka.");
+aq(6,"Apache Airflow :",["orchestre des tâches sous forme de DAG","traite lui-même les données massives","gère reprises et planification"],[0,2],"Airflow lance et surveille, il ne traite pas les données.");
+aq(6,"Dans un pipeline ELT avec NiFi et dbt :",["NiFi fait E et L","dbt fait T en SQL","dbt transporte les fichiers"],[0,1],"NiFi achemine, dbt transforme.");
+aq(6,"La jointure left_anti renvoie :",["les lignes de gauche sans correspondance","toutes les lignes de gauche","les lignes communes"],[0],"Ex. clients qui n’ont jamais acheté.");
+aq(7,"Kafka garantit l’ordre :",["à l’intérieur d’une partition","entre toutes les partitions","dans tout le topic"],[0],"Pour ordonner une entité, on l’utilise comme clé.");
+aq(7,"acks=all signifie que le producteur attend :",["aucune confirmation","le leader seulement","toutes les copies de l’ISR"],[2],"Le moins de risque de perte, le plus lent.");
+aq(7,"Enregistrer l’offset APRÈS traitement donne :",["au plus une fois","au moins une fois","exactement une fois"],[1],"Jamais perdu, mais doublon possible.");
+aq(7,"Rétention Kafka par défaut :",["7 jours","jusqu’à la lecture","24 heures"],[0],"La lecture ne supprime rien.");
+aq(8,"Principal changement apporté par le cloud au Big Data :",["séparation du stockage et du calcul","disparition de Spark","fin du réseau"],[0],"Stockage objet (S3) + clusters éphémères.");
+aq(8,"Quel est l’entrepôt SQL de GCP ?",["Redshift","BigQuery","Synapse"],[1],"AWS Redshift, Azure Synapse/Fabric, GCP BigQuery.");
+aq(8,"Pour limiter la dépendance au fournisseur :",["formats ouverts (Parquet, Delta, Iceberg)","outils open source","laisser les clusters allumés"],[0,1],"Les alertes et l’arrêt automatique traitent les coûts.");
+QC.push(...[[6,"ETL ou ELT, zones du Data Lake et étapes du nettoyage.","ETL : transformer puis charger ; ELT : charger puis transformer. Bronze, Silver, Gold. Profiler, dédoublonner, traiter les manquants, valider (quarantaine)."],[7,"Topic, partition, offset, groupe de consommateurs.","Topic : flux nommé. Partition : journal ordonné. Offset : position. Groupe : une partition = un seul consommateur du groupe."],[8,"IaaS, PaaS, SaaS, sans serveur.","IaaS : on gère système et logiciels ; PaaS : traitements et données ; SaaS : données et usages ; sans serveur : requête ou code."]].map(([ch,q,a],i)=>({ch,q,a})));
+vv(6,"Airflow transforme lui-même les données.",0,"Faux : il lance et surveille les traitements.");
+vv(7,"Un message Kafka est supprimé dès qu’il est lu.",0,"Faux : suppression selon la rétention.");
+vv(7,"Avec 3 partitions, un 4e consommateur du même groupe reste inactif.",1,"Vrai.");
+vv(8,"Avec un stockage objet, les données survivent à la suppression du cluster Spark.",1,"Vrai : stockage et calcul sont séparés.");
+RC.splice(RC.length-1,0,
+[6,"Chapitre 6 — Data Processing et ETL",`<ul><li>ETL (transformer puis charger) / ELT (charger brut puis transformer). Zones <b>Bronze → Silver → Gold</b>.</li><li>Nettoyage : profiler, dédoublonner, manquants et formats, valider et mettre en quarantaine. Contrôlées = valides + rejetées.</li><li>Chargement complet ou incrémental ; high-water mark ; CDC (Debezium + Kafka).</li><li>Airflow (Airbnb 2014) : DAG, tâche, opérateur, DAG run, planificateur. NiFi achemine, dbt transforme.</li></ul>`],
+[7,"Chapitre 7 — Streaming et Kafka",`<ul><li>Batch : borné, minutes à heures. Streaming : non borné, ms à s. Micro-lots Spark.</li><li>Kafka (LinkedIn 2010, Apache 2011) : producteur, topic, partition, offset, broker, groupe.</li><li>partition = hash(clé) mod N ; ordre garanti dans une partition seulement.</li><li>Rétention 7 jours par défaut, par taille, ou compactage. Leader, followers, ISR.</li><li>acks 0 / 1 / all. Au plus, au moins, exactement une fois.</li><li>Watermark = plus récent temps vu − retard toléré. Fenêtre écrite (append) quand watermark > fin de fenêtre ; les données trop en retard sont ignorées.</li></ul>`],
+[8,"Chapitre 8 — Cloud et visualisation",`<ul><li>Élasticité, paiement à l’usage, services managés, <b>stockage séparé du calcul</b>.</li><li>S3 / ADLS / Cloud Storage ; EMR / Databricks / Dataproc ; Redshift / Synapse / BigQuery ; Kinesis / Event Hubs / Pub/Sub.</li><li>Risques : coûts, dépendance, souveraineté (loi 09-08, CNDP), sécurité partagée.</li><li>Tableau de bord : une question, un public ; peu de KPI ; comparer ; bon graphique ; date de fraîcheur.</li></ul>`]);
+GEN["Kafka : partitions et consommateurs"]=()=>{const n=P([3,4,5]),c=n+R(1,3),k=[R(10,40),R(41,70),R(71,99)];return{s:`<p>Topic de <b>${n} partitions</b>, groupe de <b>${c} consommateurs</b>. partition = hash(clé) mod ${n}. hash : Casa ${k[0]}, Rabat ${k[1]}, Fès ${k[2]}.</p>`,p:[{l:"Partition de Casa",a:k[0]%n},{l:"Partition de Rabat",a:k[1]%n},{l:"Partition de Fès",a:k[2]%n},{l:"Consommateurs actifs",a:n},{l:"Consommateurs inactifs",a:c-n}],sol:`<p>Reste de la division par ${n}. Une partition est lue par un seul consommateur du groupe : ${n} actifs, ${c-n} inactif(s).</p>`}};
+GEN["Fenêtres et watermark"]=()=>{const a=R(1,3),b=R(5,8),l=R(2,4),d=R(16,19),v=[R(5,9)*10,R(2,4)*10,R(6,9)*10];return{s:`<p>Fenêtres de 10 min, watermark 5 min, mode append, une commande par micro-lot (montant) : 1) 12:0${a} (${v[0]}) ; 2) 12:${d} (${v[1]}) ; 3) 12:0${b} (${v[2]}) ; 4) 12:0${l} (50).</p>`,p:[{l:"Watermark après le lot 1 : minutes après 11:00",a:55+a},{l:"Watermark après le lot 2 : minutes après 12:00",a:d-5},{l:"Micro-lot qui fait écrire la fenêtre 12:00–12:10",a:2},{l:"Total de cette fenêtre",a:v[0],u:"DH"}],sol:`<p>Lot 1 : 11:${55+a}. Lot 2 : 12:${d-5}, supérieur à 12:10, la fenêtre est écrite avec ${v[0]} DH. Les commandes 12:0${b} et 12:0${l} arrivent trop tard : ignorées (récupérables dans les données brutes).</p>`}};
+GEN["Hachage et équilibrage"]=()=>{const n=P([3,4,5]),q=[R(101,130),R(131,160),R(161,199)];return{s:`<p>Partitionnement par hachage sur <b>${n} nœuds</b> : nœud = id mod ${n}.</p>`,p:q.map(i=>({l:"Nœud du client "+i,a:i%n})),sol:`<p>On prend le reste de la division de l’identifiant par ${n}.</p>`}};
+GEN["Qualité des données"]=()=>{const t=R(5,20)*1000,du=R(2,9)*50,r=R(1,8)*100;return{s:`<p>Un fichier contient <b>${t} lignes</b>, dont ${du} doublons exacts retirés en amont. Après validation, ${r} lignes sont rejetées.</p>`,p:[{l:"Lignes contrôlées",a:t-du},{l:"Lignes valides envoyées en Silver",a:t-du-r}],sol:`<p>Contrôlées = ${t} − ${du} = ${t-du}. Valides = contrôlées − rejetées = ${t-du-r}. Les doublons sont comptés à part.</p>`}};
+Object.assign(GENCH,{"Kafka : partitions et consommateurs":7,"Fenêtres et watermark":7,"Hachage et équilibrage":2,"Qualité des données":6});
+/* cartes mémoire */
+const MEM=`1|Les 5V|Volume, Variété, Vélocité, Véracité, Valeur
+1|Historique Hadoop|GFS 2003, MapReduce 2004, Hadoop 2006, YARN 2013
+2|1 To à 200 Mo/s|≈ 83 min sur 1 disque, ≈ 50 s sur 100 disques
+2|Lambda et Kappa : auteurs|Marz 2011 ; Kreps 2014
+3|CP ou AP ?|CP : MongoDB, HBase. AP : Cassandra, DynamoDB
+3|Taille maximale d’un document MongoDB|16 Mo
+4|Bloc, réplication, heartbeat, mort|128 Mo, 3, 3 s, 10 min 30 s
+4|RAM NameNode par objet|≈ 150 octets
+4|Rôle du Secondary NameNode|Checkpoint FsImage + EditLog, pas un secours
+5|Jobs, étapes, tâches|1 job par action ; shuffles + 1 ; 1 tâche par partition
+5|Record de tri Spark 2014|100 To en 23 min sur 206 machines (MapReduce : 72 min, 2 100)
+5|Broadcast join|Automatique sous 10 Mo
+6|Les zones du Data Lake|Bronze (brut), Silver (nettoyé), Gold (métier)
+6|Airflow|DAG de tâches, orchestre sans traiter les données
+7|Choix de la partition Kafka|hash(clé) mod nombre de partitions
+7|acks|0 : rien ; 1 : leader ; all : toutes les copies ISR
+7|Rétention par défaut|7 jours
+8|Loi marocaine sur les données personnelles|09-08, sous le contrôle de la CNDP
+8|AWS / Azure / GCP Spark managé|EMR / Databricks / Dataproc`.split("\n").map((s,i)=>{const[c,q,a]=s.split("|");return{ch:+c,q,a,id:"m"+i}});
+let MQ=null,MF=0;
+function mstart(c){const b=ST.box||{};MQ=SH(MEM.filter(m=>!c||m.ch===c)).sort((x,y)=>(b[x.id]||0)-(b[y.id]||0));MF=0;V.memo()}
+function mans(ok){const m=MQ.shift();ST.box=ST.box||{};ST.box[m.id]=ok?Math.min(3,(ST.box[m.id]||0)+1):0;if(!ok)MQ.splice(Math.min(3,MQ.length),0,m);save();MF=0;V.memo()}
+[QD,VD,QC].forEach((L,j)=>L.forEach((x,i)=>x.id="qvc"[j]+i));
+/* ===== plateforme ===== */
+const M=()=>$("#main");let S=null,TM=null,TR={ch:0,n:10};
+const PT={1:"Partie 1 : QCM",3:"Partie 2 : Exercices"};
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const pc=k=>{const s=ST[k];return s&&s.n?Math.round(100*s.ok/s.n):null};
+const cok=(p,s)=>{const v=parseFloat((s||"").replace(/[\s\u00a0\u202f]/g,"").replace(",","."));return isFinite(v)&&Math.abs(v-p.a)<=Math.max(.015*Math.abs(p.a),.01)};
+const EX=[{id:"c1",name:"Contrôle 1",sub:"Chapitres 1 à 3",chs:[1,2,3],seed:11,nq:15,nv:0,nk:1,nc:0,dur:30},
+{id:"c2",name:"Contrôle 2",sub:"Hadoop",chs:[4],seed:22,nq:14,nv:0,nk:4,nc:0,dur:40},
+{id:"c3",name:"Contrôle 3",sub:"Spark, ETL, Kafka, Cloud",chs:[5,6,7,8],seed:33,nq:15,nv:0,nk:4,nc:0,dur:40},
+{id:"fa",name:"Examen final A",sub:"Tout le cours",chs:[1,2,3,4,5,6,7,8],seed:101,nq:25,nv:0,nk:5,nc:0,dur:75},
+{id:"fb",name:"Examen final B",sub:"Tout le cours",chs:[1,2,3,4,5,6,7,8],seed:202,nq:25,nv:0,nk:5,nc:0,dur:75},
+{id:"fc",name:"Examen final C",sub:"Tout le cours",chs:[1,2,3,4,5,6,7,8],seed:303,nq:25,nv:0,nk:5,nc:0,dur:75},
+{id:"rnd",name:"Sujet aléatoire",sub:"Nouveau à chaque essai",chs:[1,2,3,4,5,6,7,8],seed:0,nq:25,nv:0,nk:5,nc:0,dur:75}];
+function seeded(seed,fn){const o=Math.random;let a=seed;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return fn()}finally{Math.random=o}}
+function build(E){return seeded(E.seed,()=>{const f=x=>E.chs.includes(x.ch),it=[];
+ SH(QD.filter(f)).slice(0,E.nq).forEach(x=>it.push({...x,t:"q",w:1,part:1}));
+ SH(VD.filter(f)).slice(0,E.nv).forEach(x=>it.push({...x,t:"vf",w:1,part:2}));
+ SH(Object.keys(GEN).filter(k=>E.chs.includes(GENCH[k]))).slice(0,E.nk).forEach(k=>it.push({t:"calc",g:GEN[k](),name:k,w:3,part:3,ch:GENCH[k]}));
+ SH(QC.filter(f)).slice(0,E.nc).forEach(x=>it.push({...x,t:"cours",w:3,part:4}));return it})}
+const SIGN='Conçu par <a href="https://github.com/Samah-boudallaa" target="_blank" rel="noopener">Samah Boudallaa</a>';
+const IC={home:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",carte:"M12 21v-8L6 7M12 13l6-6M4 5h4M6 3v4M16 5h4M18 3v4",session:"M13 3L5 14h6l-1 7 8-11h-6z",memo:"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",cours:"M3 5h6a3 3 0 013 3v12a3 3 0 00-3-2H3zM21 5h-6a3 3 0 00-3 3v12a3 3 0 013-2h6z",cas:"M3 8h18v12H3zM9 8V4h6v4M3 13h18",train:"M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z",exam:"M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l3 2M9 2h6",sos:"M6 18v-6a6 6 0 0112 0v6M4 21h16M12 2v2"};
+const NAV=[["Explorer",[["home","Accueil"],["carte","Ma carte mémoire"]]],["Mémoriser",[["session","Session mémoire"],["memo","Rappel actif"],["cours","Fiches"]]],["S’entraîner",[["cas","Études de cas"],["train","Exercices"],["exam","Examen blanc"],["sos","Mode urgence"]]]];
+function go(v){clearInterval(TM);MQ=null;S=null;$("#side").classList.remove("open");$("#side").innerHTML=`<div class="brand">En<em>gramme</em></div>`+NAV.map(([g,l])=>`<h4>${g}</h4>`+l.map(([k,t])=>`<a tabindex="0" class="${k===v?"on":""}" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')"><svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>${t}</a>`).join("")).join("")+`<div class="sign">${SIGN}</div>`;scrollTo(0,0);V[v]()}
+function lv(p){return p===null?"":`<div class="meter"><i class="${p<50?"l":p<75?"m":""}" style="width:${p}%"></i></div>`}
+const V={
+home(){const ks=[1,2,3,4,5,6,7,8],t=ks.reduce((a,k)=>{const s=ST[k]||{ok:0,n:0};return[a[0]+s.ok,a[1]+s.n]},[0,0]),w=ks.slice().sort((a,b)=>(pc(a)??-1)-(pc(b)??-1))[0],ne=Object.keys(ST.err||{}).length;
+ M().innerHTML=`<div class="hero"><h1>Laisse une trace.</h1><p>${t[1]?`${Math.round(100*t[0]/t[1])} % de réussite sur ${t[1]} réponses.`:"Commence par une session de 10 questions."} Priorité : ${CH[w]}.</p><div class="bar2" style="justify-content:flex-start;margin:0 0 18px"><button class="btn" style="background:var(--hot);border-color:var(--hot);color:#172f35" onclick="go('session')">Lancer ma session</button></div><div class="nodes">${ks.map(k=>`<button class="node" onclick="TR.ch=${k};go('train')"><i style="height:${pc(k)||0}%"></i><span><b>${pc(k)||0} %</b>${k}. ${CH[k].split(" /")[0]}</span></button>`).join("")}</div></div>
+ <div class="g"><div class="card"><h3>${ne} erreur(s) à corriger</h3><button class="btn sec" onclick="sp('err')">Retravailler</button></div><div class="card"><h3>Rappel actif</h3><button class="btn sec" onclick="go('memo')">Retourner les cartes</button></div><div class="card"><h3>Examen blanc</h3><button class="btn sec" onclick="go('exam')">Choisir un sujet</button></div></div><footer>${SIGN}</footer>`},
+memo(){if(!MQ){M().innerHTML=`<h1>Mémoriser</h1><p class="lead">Réponds dans ta tête, retourne la carte, puis juge-toi. Une carte ratée revient vite.</p><div class="chips"><button onclick="mstart(0)">Tous</button>${CH.slice(1).map((c,i)=>`<button onclick="mstart(${i+1})">${i+1}. ${c}</button>`).join("")}</div><p>${Object.values(ST.box||{}).filter(x=>x>=2).length} / ${MEM.length} cartes bien ancrées</p>`;return}
+ const m=MQ[0];if(!m){MQ=null;M().innerHTML=`<h1>Série terminée</h1><p class="lead">Refais-la demain pour fixer la mémoire.</p><button class="btn" onclick="V.memo()">Choisir une autre série</button>`;return}
+ M().innerHTML=`<h1>Mémoriser</h1><p class="lead">${MQ.length} carte(s) restante(s), chapitre ${m.ch}</p><button class="card flip ${MF?"back":""}" onclick="MF=!MF;V.memo()">${MF?m.a:m.q}</button><div class="bar2">${MF?`<button class="btn sec" onclick="mans(0)">À revoir</button><button class="btn" onclick="mans(1)">Je savais</button>`:"<small>Touche la carte pour voir la réponse.</small>"}</div>`},
+cours(){M().innerHTML=`<h1>Cours</h1><p class="lead">L’essentiel de chaque chapitre. Lis, puis teste-toi tout de suite.</p>`+RC.map(([c,t,h],i)=>`<details ${i?"":"open"}><summary>${t}</summary><div class="dbody">${h}<button class="btn sec" onclick="TR.ch=${c};go('train')">S’entraîner${c?" sur ce chapitre":""}</button></div></details>`).join("")},
+train(){const ne=Object.keys(ST.err||{}).length,md=[["q","QCM de cours","Questions à réponses multiples, comme l’exercice 1 du TD."],["vf","Vrai ou faux","Avec justification en une phrase."],["cours","Questions de cours","Rédige, compare au modèle, auto-évalue-toi."],["err","Carnet d’erreurs","Refais les questions ratées ("+ne+")."]];
+ M().innerHTML=`<h1>Entraînement</h1><p class="lead">Correction immédiate. Touches : 1 à 9 pour répondre, Entrée pour valider.</p>
+ <div class="card"><div class="lab">Chapitre</div><div class="chips">${["Tous",...CH.slice(1)].map((c,i)=>`<button class="${TR.ch===i?"on":""}" onclick="TR.ch=${i};go('train')">${i?i+". ":""}${c}</button>`).join("")}</div><div class="lab">Nombre de questions</div><div class="chips">${[5,10,20].map(n=>`<button class="${TR.n===n?"on":""}" onclick="TR.n=${n};go('train')">${n}</button>`).join("")}</div></div>
+ <div class="g">${md.map(([k,t,d])=>`<div class="card"><h3>${t}</h3><p class="meta">${d}</p><button class="btn" onclick="sp('${k}')">Lancer</button></div>`).join("")}</div>
+ <h2 style="font-family:Georgia,serif;margin-top:26px">Exercices de calcul</h2><p class="meta">Valeurs aléatoires : 5 variantes par série, correction détaillée.</p><div class="chips">${Object.keys(GEN).filter(k=>!TR.ch||GENCH[k]===TR.ch).map(k=>`<button onclick="sp('calc',this.dataset.k)" data-k="${k}">${k}</button>`).join("")||"<small>Aucun calcul pour ce chapitre.</small>"}</div>`},
+exam(){M().innerHTML=`<h1>Examens blancs</h1><p class="lead">Format de l’examen final : QCM puis exercices. Chaque sujet a ses propres questions et ses propres valeurs numériques. Chrono, navigation libre, correction à la fin, note sur 20.</p><div class="g">${EX.map(e=>{const h=(ST.ex||{})[e.id];return`<div class="card"><div class="eyebrow">${e.sub}</div><h3>${e.name}</h3><p class="meta">${e.nq} QCM, ${e.nk} exercice${e.nk>1?"s":""}, ${e.dur} min</p>${h?`<p>Meilleure note : <b>${F(h.best,1)} / 20</b> (${h.n} essai${h.n>1?"s":""})</p>`:""}<button class="btn" onclick="sx('${e.id}')">${h?"Refaire":"Commencer"}</button></div>`}).join("")}</div>`}};
+function sx(id){const E=EX.find(e=>e.id===id),seed=E.seed||Date.now()%99991;S={items:build({...E,seed}),i:0,mode:"exam",o:{title:E.name,id},flag:{},dl:Date.now()+E.dur*60000};TM=setInterval(tick,1000);draw()}
+function sp(t,k){const c=TR.ch,f=x=>!c||x.ch===c;let it;
+ if(t==="q")it=SH(QD.filter(f)).slice(0,TR.n).map(x=>({...x,t:"q"}));
+ else if(t==="vf")it=SH(VD.filter(f)).slice(0,TR.n).map(x=>({...x,t:"vf"}));
+ else if(t==="cours")it=SH(QC.filter(f)).slice(0,TR.n).map(x=>({...x,t:"cours"}));
+ else if(t==="calc")it=Array.from({length:5},()=>({t:"calc",g:GEN[k](),name:k,ch:GENCH[k]}));
+ else{const e=ST.err||{};it=[...QD,...VD].filter(x=>e[x.id]).map(x=>({...x,t:x.vf?"vf":"q"}))}
+ if(!it.length)return alert("Rien à retravailler pour le moment.");
+ it.forEach(x=>x.w=x.w||1);S={items:it,i:0,mode:"practice",o:{title:{q:"QCM",vf:"Vrai ou faux",cours:"Questions de cours",calc:k,err:"Carnet d’erreurs"}[t]},flag:{}};draw()}
+const cur=()=>S.items[S.i];
+const lkd=it=>S.done||(S.mode==="practice"&&it.chk);
+function ans(it){return it.t==="q"?(it.u||[]).length>0:it.t==="vf"?!!it.u&&it.u.c!=null:it.t==="calc"?(it.u||[]).some(x=>x):(it.u||"").length>0}
+function sc(it){if(it.t==="q"){const u=it.u||[];return u.length===it.a.length&&u.every(x=>it.a.includes(x))?1:0}
+ if(it.t==="vf"){const u=it.u||{};return u.c===it.a[0]&&(S.mode!=="exam"||(u.j||"").trim().length>2)?1:0}
+ if(it.t==="calc"){const u=it.u||[];return it.g.p.filter((p,k)=>cok(p,u[k])).length/it.g.p.length}return it.gr||0}
+function mark(it){const ok=sc(it)>=1;rec(it.t==="calc"?"calc":it.ch,ok);if(it.id&&it.t!=="cours"){ST.err=ST.err||{};if(ok)delete ST.err[it.id];else ST.err[it.id]=1;save()}}
+function body(it,lk){let h=`<div class="meta">${it.ch?"Chapitre "+it.ch:""}${it.t==="q"?" · plusieurs réponses possibles":""}${it.t==="calc"?" · "+it.name:""}</div>`;
+ if(it.t==="calc"){const u=it.u||[];return h+it.g.s+it.g.p.map((p,k)=>`<div class="row"><span>${p.l}</span><input value="${esc(u[k])}" ${lk?"disabled":""} oninput="cin(${k},this.value)" inputmode="decimal" placeholder="?"><em>${p.u||""}</em>${lk?(cok(p,u[k])?`<b class="okt">correct</b>`:`<b class="kot">attendu ≈ ${F(p.a)}</b>`):""}</div>`).join("")}
+ if(it.t==="cours")return h+`<h3>${it.q}</h3><textarea rows="7" ${lk?"disabled":""} oninput="cur().u=this.value" placeholder="Rédige ta réponse…">${esc(it.u)}</textarea>`;
+ const sel=it.t==="q"?(it.u||[]):(it.u&&it.u.c!=null?[it.u.c]:[]);
+ h+=`<h3>${it.q}</h3>`+it.o.map((t,k)=>{let c=lk?(it.a.includes(k)?" good":sel.includes(k)?" bad":""):sel.includes(k)?" on":"";return`<div class="opt${c}" onclick="pick(${k})"><b>${it.t==="vf"?(k?"F":"V"):"ABCDEFG"[k]}</b><span>${t}</span></div>`}).join("");
+ if(it.t==="vf")h+=`<textarea rows="2" ${lk?"disabled":""} oninput="vj(this.value)" placeholder="Justifie en une phrase${S.mode==="exam"?" (obligatoire pour obtenir le point)":" (facultatif)"}">${esc(it.u&&it.u.j)}</textarea>`;return h}
+function fbk(it,lk){if(!lk)return"";const s=sc(it);let x=it.t==="calc"?it.g.sol:it.t==="cours"?it.a:it.e;
+ if(it.t==="vf"&&S.mode==="exam"&&it.u&&it.u.c===it.a[0]&&(it.u.j||"").trim().length<=2)x="<i>Bonne réponse mais sans justification : pas de point.</i> "+x;
+ const g=it.t==="cours"?`<div class="chips"><span class="lab">Auto-évaluation</span>${[[0,"Faux"],[.5,"Partiel"],[1,"Complet"]].map(([v,t])=>`<button class="${it.gr===v?"on":""}" onclick="gs(${v})">${t}</button>`).join("")}</div>`:"";
+ return`<div class="card fb ${it.t==="cours"?"":s>=1?"ok":"ko"}"><div class="lab">${it.t==="cours"?"Réponse modèle":s>=1?"Correct":s>0?"Partiellement correct":"Incorrect"}</div>${x}${g}</div>`}
+function foot(it){const ex=S.mode==="exam",l=S.i===S.items.length-1,pv=`<button class="btn sec" onclick="nx(-1)" ${S.i?"":"disabled"}>Précédent</button>`;
+ if(S.done)return pv+`<button class="btn" id="pri" onclick="${l?"bilan()":"nx(1)"}">${l?"Voir le bilan":"Suivant"}</button>`;
+ if(ex)return pv+`<button class="btn sec" onclick="S.flag[S.i]=!S.flag[S.i];draw()">${S.flag[S.i]?"Retirer le marqueur":"Marquer pour revoir"}</button>`+(l?`<button class="btn" id="pri" onclick="fin()">Rendre la copie</button>`:`<button class="btn" id="pri" onclick="nx(1)">Suivant</button>`)+`<button class="btn ghost" onclick="fin()">Terminer</button>`;
+ if(!it.chk)return`<button class="btn sec" onclick="nx(1)">Passer</button><button class="btn" id="pri" onclick="chk()">${it.t==="cours"?"Afficher la réponse modèle":"Valider"}</button>`;
+ return`<button class="btn" id="pri" onclick="${l?"bilan()":"nx(1)"}">${l?"Voir le bilan":"Question suivante"}</button>`}
+function draw(){const it=cur(),ex=S.mode==="exam",lk=lkd(it),n=S.items.length;
+ const nav=ex?`<div class="grid">${S.items.map((x,k)=>{let c=k===S.i?"cur ":"";c+=S.done?(sc(x)>=1?"ok":sc(x)>0?"mid":"ko"):(ans(x)?"an ":"")+(S.flag[k]?"fl":"");return`<button class="${c}" onclick="S.i=${k};draw()">${k+1}</button>`}).join("")}</div>`:"";
+ M().innerHTML=`<div id="sess"><div class="top"><div><div class="eyebrow">${S.o.title}${S.done?" · correction":""}</div><div class="part">${ex?PT[it.part]:"Question "+(S.i+1)+" sur "+n}</div></div>${ex&&!S.done?`<div class="timer" id="tm"></div>`:""}</div><div class="pbar"><i style="width:${(S.i+1)/n*100}%"></i></div>${nav}<div class="card">${body(it,lk)}</div>${fbk(it,lk)}<div class="bar2">${foot(it)}</div></div>`;if(ex&&!S.done)tick()}
+function tick(){const t=$("#tm");if(!S||S.done||!t)return;const r=S.dl-Date.now();if(r<=0){alert("Temps écoulé : la copie est rendue.");return finish()}t.textContent=String(Math.floor(r/6e4)).padStart(2,"0")+":"+String(Math.floor(r/1e3)%60).padStart(2,"0");t.classList.toggle("warn",r<3e5)}
+function pick(k){const it=cur();if(lkd(it)||(it.t!=="q"&&it.t!=="vf"))return;if(it.t==="q"){const u=it.u||[];it.u=u.includes(k)?u.filter(x=>x!==k):[...u,k]}else{it.u=it.u||{};it.u.c=k}draw()}
+function cin(k,v){const it=cur();(it.u=it.u||[])[k]=v}
+function vj(v){const it=cur();it.u=it.u||{};it.u.j=v}
+function nx(d){const n=S.items.length,j=S.i+d;if(j<0)return;if(j>=n){if(S.mode==="practice"||S.done)return bilan();return}S.i=j;draw()}
+function chk(){const it=cur();if((it.t==="q"||it.t==="vf")&&!ans(it))return;it.chk=1;if(it.t!=="cours")mark(it);draw()}
+function gs(v){const it=cur();it.gr=v;if(S.mode==="practice"&&!it.gd){it.gd=1;mark(it)}draw()}
+function fin(){const m=S.items.filter(x=>!ans(x)).length;if(m&&!confirm(m+" question(s) sans réponse. Rendre la copie ?"))return;finish()}
+function finish(){clearInterval(TM);S.done=true;S.items.forEach(x=>{if(x.t!=="cours")mark(x)});const h=ST.ex=ST.ex||{},o=h[S.o.id]=h[S.o.id]||{best:0,n:0};o.n++;save();bilan()}
+function rep(){const P={};S.items.forEach(x=>{const p=P[x.part||0]=P[x.part||0]||{w:0,s:0};p.w+=x.w;p.s+=x.w*sc(x)});const v=Object.values(P),tw=v.reduce((a,p)=>a+p.w,0),ts=v.reduce((a,p)=>a+p.s,0);return{P,g:tw?ts/tw*20:0}}
+function bilan(){const r=rep(),ex=S.mode==="exam",bad={};
+ if(ex){const o=ST.ex[S.o.id];o.best=Math.max(o.best,r.g);o.last=r.g;save()}
+ S.items.forEach(x=>{if(sc(x)<1&&x.ch)bad[x.ch]=(bad[x.ch]||0)+1});
+ const g=ex?F(r.g,1)+" / 20":Math.round(r.g/20*100)+" %",m=r.g>=16?"Très solide.":r.g>=12?"Bon niveau : consolide les points ratés.":r.g>=10?"Limite : retravaille tes erreurs avant de refaire un sujet.":"À reprendre : relis le cours puis refais l’entraînement ciblé.";
+ clearInterval(TM);S.done=true;
+ M().innerHTML=`<h1>Bilan</h1><p class="lead">${S.o.title}</p><div class="card"><div class="lab">${ex?"Note":"Réussite"}</div><div class="big">${g}</div><p>${m}</p>${ex?Object.keys(r.P).map(k=>`<div style="display:flex;justify-content:space-between"><span>${PT[k]}</span><small>${F(r.P[k].s,1)} / ${r.P[k].w}</small></div>${lv(Math.round(100*r.P[k].s/r.P[k].w))}`).join("")+(S.items.some(x=>x.t==="cours"&&x.gr==null)?"<small>Les questions de cours comptent 0 tant que tu ne t’es pas auto-évalué dans la correction.</small>":""):""}</div>
+ ${Object.keys(bad).length?`<div class="card"><div class="lab">À retravailler</div>${Object.keys(bad).map(c=>`<p>Chapitre ${c} (${CH[c]}) : ${bad[c]} erreur(s) <button class="btn sec" onclick="TR.ch=${c};go('train')">S’entraîner</button></p>`).join("")}</div>`:""}
+ <div class="bar2" style="justify-content:flex-start"><button class="btn" onclick="S.done=true;S.i=0;draw()">Revoir la correction</button><button class="btn sec" onclick="go('${ex?"exam":"train"}')">${ex?"Autres sujets":"Retour"}</button></div>`}
+document.onkeydown=e=>{if(!S||!$("#sess")||/TEXTAREA|INPUT/.test(e.target.tagName))return;const it=cur();if(/^[1-9]$/.test(e.key)&&it.o&&+e.key<=it.o.length)return pick(+e.key-1);if(e.key==="Enter"){const b=$("#pri");if(b)b.click()}if(e.key==="ArrowRight")nx(1);if(e.key==="ArrowLeft")nx(-1)};
+const KW=["5V|structurées, semi, non structurées|localité|BI / Data Science","maître / travailleurs|partitionnement, skew|réplication|DW / Data Lake|Lambda / Kappa","4 familles|CAP|ACID / BASE|MongoDB : match, group, sort|replica set, sharding","blocs 128 Mo|NameNode / DataNode|réplication 3|shuffle|YARN","RDD et lignage|actions / transformations|étroites / larges|Catalyst|MLlib","ETL / ELT|Bronze, Silver, Gold|qualité|CDC|Airflow, NiFi, dbt","topic, partition, offset|acks|livraison|fenêtres, watermark","IaaS, PaaS, SaaS|stockage séparé du calcul|risques|tableaux de bord"];
+V.carte=()=>{M().innerHTML=`<h1>Ma carte mémoire</h1><p class="lead">Avant d’ouvrir une branche, récite ses mots-clés. Ouvre-la ensuite pour vérifier.</p><div class="branch">${KW.map((k,i)=>`<details><summary>${i+1}. ${CH[i+1]} <small>${pc(i+1)||0} %</small></summary><div class="dbody">${k.split("|").map(x=>`<span class="kw">${x}</span>`).join("")}<p><button class="btn sec" onclick="TR.ch=${i+1};go('train')">M’entraîner</button></p></div></details>`).join("")}</div>`};
+V.session=()=>{const e=ST.err||{},score=x=>(e[x.id]?-100:0)+(pc(x.ch)??0)+Math.random()*40;const it=[...QD,...VD].map(x=>[score(x),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(([,x])=>({...x,t:x.vf?"vf":"q",w:1}));S={items:it,i:0,mode:"practice",o:{title:"Session mémoire : erreurs et points faibles d’abord"},flag:{}};draw()};
+const CAS=[["Boutique en ligne","Commandes, clics et avis clients, avec des doublons.",[["Un exemple de chaque structure ?","Structurée : table des commandes. Semi-structurée : clics JSON. Non structurée : avis en texte."],["Faut-il forcément un cluster ?","On ne peut pas conclure : mesurer le volume, le débit, le délai attendu et les ressources."]]],
+["Billetterie Casablanca et Rabat","Une seule place, réseau coupé entre les deux serveurs.",[["Les deux acceptent : problème ?","La place est vendue deux fois : cohérence perdue."],["Quel choix ?","CP : refuser temporairement (disponibilité sacrifiée). Un compteur de « j’aime » peut être AP."]]],
+["ventes.csv dans HDFS","300 Mo, 4 DataNodes, blocs de 128 Mo, réplication 3.",[["Blocs, disque, tâches map ?","3 blocs (128, 128, 44), 900 Mo, 3 tâches map près des blocs."],["Map et combiner sur Casa,40 · Rabat,25 · Casa,15 ?","Map : (Casa,40), (Rabat,25), (Casa,15). Combiner : (Casa,55), (Rabat,25)."],["Classer les villes par chiffre d’affaires ?","Un second job : un traitement en plusieurs étapes demande plusieurs jobs."]]],
+["Kafka et watermark","3 partitions ; hash : Casa 17, Rabat 9, Fès 22 ; 4 consommateurs.",[["Partitions et consommateurs actifs ?","Casa 2, Rabat 0, Fès 1 ; 3 actifs car 3 partitions."],["Événements 12:02, 12:07, 12:12, 12:04, 12:18, 12:08 : watermarks ?","11:57, 12:02, 12:07, 12:07, 12:13, 12:13."],["Fenêtre 12:00–12:10 ?","Écrite au lot 5 avec 180 DH ; 12:08 est ignorée, présente dans les données brutes."]]],
+["Spark : compter les paniers","textFile (4 partitions), filter, map, reduceByKey, puis count() et take(5).",[["Jobs et étapes ?","2 jobs (2 actions), 2 étapes chacun ; au moins 4 tâches de lecture."],["Éviter de relire le fichier ?","r4.cache() avant r4.count()."]]]];
+V.cas=()=>{M().innerHTML=`<h1>Études de cas</h1><p class="lead">Les exercices du cours. Réponds sur papier avant d’ouvrir la correction.</p>`+CAS.map(([t,s,q])=>`<div class="card"><h3>${t}</h3><p>${s}</p>${q.map(([a,b])=>`<details><summary style="font-size:15px">${a}</summary><div class="dbody">${b}</div></details>`).join("")}</div>`).join("")};
+V.sos=()=>{M().innerHTML=`<h1>Mode urgence</h1><p class="lead">La veille de l’examen : formules, pièges, puis cartes.</p><div class="card">${RC[RC.length-1][2]}</div><div class="card"><h3>Pièges fréquents</h3><ul>${VD.filter(x=>x.a[0]===1).map(x=>`<li><s>${x.q}</s><br>${x.e}</li>`).join("")}</ul></div><button class="btn" onclick="go('memo');mstart(0)">Enchaîner les cartes</button>`};
+
+/* ===== confort d'utilisation ===== */
+const theme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}const b=$("#theme");if(b)b.textContent=t==="dark"?"Passer en mode clair":"Passer en mode sombre"};
+let TH="light";try{TH=localStorage.getItem("theme")||"light"}catch(e){}
+const go0=go;
+go=v=>{if(S&&S.mode==="exam"&&!S.done&&!confirm("Quitter l’examen ? Tes réponses seront perdues."))return;go0(v);
+ const b=document.createElement("button");b.id="theme";b.className="btn sec";b.onclick=()=>theme(TH=TH==="dark"?"light":"dark");$("#side").appendChild(b);theme(TH);scrollTo(0,0)};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const cours0=V.cours;
+V.cours=()=>{cours0();const i=document.createElement("input");i.id="q";i.type="search";i.placeholder="Chercher une notion (ex. NameNode, Kafka)";i.setAttribute("aria-label","Chercher dans les fiches");
+ M().querySelector("details").before(i);
+ i.oninput=()=>{const q=norm(i.value.trim());M().querySelectorAll("details").forEach((d,k)=>{d.hidden=!norm(d.textContent).includes(q);d.open=q?!d.hidden:k===0})}};
+const a11y=()=>document.querySelectorAll(".opt,aside a").forEach(e=>{e.tabIndex=0;e.setAttribute("role","button")});
+new MutationObserver(a11y).observe(document.body,{childList:true,subtree:true});
+addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".opt,aside a")){e.preventDefault();e.stopPropagation();
+ const i=[...document.querySelectorAll(".opt")].indexOf(e.target);e.target.click();if(i>=0)document.querySelectorAll(".opt")[i].focus()}},true);
+addEventListener("beforeunload",e=>{if(S&&S.mode==="exam"&&!S.done)e.preventDefault()});
+go("home");
+</script></body></html>
